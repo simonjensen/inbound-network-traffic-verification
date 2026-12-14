@@ -2,7 +2,7 @@
   "name": "inbound-network-traffic-verification",
   "version": "1.0.0",
   "description": "A node.js webserver for debugging incoming traffic",
-  "author": "Simon Jensen <hello@simon-jense.net>",
+  "author": "Simon Jensen <hello@simon-jensen.net>",
   "private": true,
   "scripts": {
     "start": "node index.js"
