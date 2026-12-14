@@ -16,4 +16,17 @@ const server = http.createServer(function (req, res) {
   }));
 });
 
-server.listen(port);
+server.listen(port, () => {
+  const { address, port } = server.address();
+  const host = address.includes(':') ? `[${address}]` : address;
+  console.log(new Date().toISOString(), `Server started, listening on ${host}:${port}`,
+    `(node ${process.version}, pid ${process.pid})`);
+});
+
+// Node runs as PID 1 in the container, which ignores SIGTERM/SIGINT unless handled
+for (const signal of ['SIGTERM', 'SIGINT']) {
+  process.on(signal, () => {
+    server.close(() => process.exit(0));
+    server.closeAllConnections();
+  });
+}

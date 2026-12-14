@@ -9,11 +9,11 @@
 Run the application:
 
 ```sh
-docker run --rm -p 8080:8080 simonjensen/inbound-network-traffic-verification:latest
-
-> inbound-network-traffic-verification@1.0.0 start
-> node index.js
+> docker run --rm -p 8080:8080 simonjensen/inbound-network-traffic-verification:latest
+2026-12-14T19:44:57.204Z Server started, listening on [::]:8080 (node v26.15.0, pid 1)
 ```
+
+Each request is logged to stdout as `<timestamp> <client ip> <method> <url>`.
 
 Test connection, but calling the service:
 
